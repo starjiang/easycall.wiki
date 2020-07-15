@@ -11,7 +11,7 @@
 
 ### easycall 具体协议如下
 
-# cStx+cFormat+dwHeadLen+dwBodyLen+sHeadData+sBodyData+cEtx
+#### cStx+cFormat+dwHeadLen+dwBodyLen+sHeadData+sBodyData+cEtx
 
 * cStx magic number 固定为0x2，为包的起始位置
 * cFormat 为head 跟 body 序列化格式 0 为msgpack 1为json,这里可以扩展为其他序列化格式，比如protobuf
