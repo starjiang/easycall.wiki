@@ -63,9 +63,12 @@ func init() {
 func main() {
 	flag.Parse()
 	defer elog.Flush() //log
-	context := easycall.NewServiceContext([]string{"127.0.0.1:2379"}) //创建微服务上下文，用于管理微服务，参数为etcd endpoints 列表
-	context.CreateService("profile", port, &ProfileService{}, 100) //创建微服务profile,端口为port,微服务实现为ProfileService,权重为100
-	context.StartAndWait()//启动微服务，并等待
+        //创建微服务上下文，用于管理微服务，参数为etcd endpoints 列表
+	context := easycall.NewServiceContext([]string{"127.0.0.1:2379"}) 
+       
+        //创建微服务profile,端口为port,微服务实现为ProfileService,权重为100
+	context.CreateService("profile", port, &ProfileService{}, 100) 
+	context.StartAndWait()//注册启动微服务，并等待
 }
 ```
 调用列子
@@ -87,7 +90,8 @@ func main() {
 	flag.Parse()
 	defer elog.Flush()
 
-	easyClient := easycall.NewServiceClient([]string{"127.0.0.1:2379"}, "profile", 100, easycall.LB_ACTIVE)//创建微服务调用客户端，参数为etcd endpoints,要调用的微服务名,100 是连接池大小,负载均衡 是easycall.LB_ACTIVE（动态请求负载均衡） 
+	easyClient := easycall.NewServiceClient([]string{"127.0.0.1:2379"}, "profile", 100, easycall.LB_ACTIVE)
+        //创建微服务调用客户端，参数为etcd endpoints,要调用的微服务名,100 是连接池大小,负载均衡 是easycall.LB_ACTIVE（动态请求负载均衡） 
 
 	reqBody := make(map[string]interface{}) //请求body
 	respBody := make(map[string]interface{}) //返回body
