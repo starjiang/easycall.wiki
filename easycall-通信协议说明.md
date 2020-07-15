@@ -23,14 +23,14 @@
 
 ### head 字段说明
 ##### 字段名 类型 说明
-* Service string 服务名，必须字段
-* Method string 方法名，必须字段
+* Service string 服务名，调用端必须字段，服务端可选
+* Method string 方法名，调用端必须字段，服务端可选
 * RouteKey string 路由key，负载均衡用,当采用hash算法时用到，可选字段
 * RequestIp string 请求ip，内网请求为请求机器ip,外网请求为外网ip,可选字段
 * TraceId string 请求跟踪id,全局唯一，可选字段
 * Seq uint64 异步调用时,用于找到会话id，服务端需要原样返回请求头里面这个字段，调用端是可选字段
-* Ret int 错误码 必填字段，0 为正常返回，非0,请求出错，设置的错误码
-* Msg string 错误信息  可选字段，ret 非0时需要设置Msg
+* Ret int 错误码 服务端必填字段，0 为正常返回，非0,请求出错，设置的错误码，调用端不用填
+* Msg string 错误信息  一般服务端出错需要填充这个字段，调用端不用填充，ret 非0时需要设置Msg，可选字段
 * Uid uint64 用户id 可选字段
 * Sig string 用户登录签名 可选字段
 ```
