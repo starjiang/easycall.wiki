@@ -2,8 +2,8 @@
 
 
 ##### 1.easycall 原生协议,gateway 负责把请求转发到相应的服务
-##### 2.http 协议，通过调用路径 http://网关ip:port/service/method,post 请求的body json 数据
-##### 3.http 协议，提取http 头部字段,填充到easycall head 头部，post 请求的body json 数据
+##### 2.http 协议，通过调用路径 http://网关ip:port/service/method,post请求的body json 数据
+##### 3.http 协议，提取http 头部字段,填充到easycall head 头部，post请求的body json 数据
 
 ### 第二种方法请求例子
 ```
