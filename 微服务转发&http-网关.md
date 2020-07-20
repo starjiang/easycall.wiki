@@ -29,6 +29,12 @@ curl --location --request POST 'http://127.0.0.1:8080' \
 * X-Easycall-Uid 用户id,非必须
 * X-Easycall-Token 用户token,非必须
 
+### 错误码
+```
+当超时或者上层服务Ret字段返回小于2000错误码，或者服务本身错误，会返回 500错误，并设置头X-Easycll-Ret，里面有详细的系统错误码
+当参数错误，或者上层服务Ret字段返回大于2000错误码，会返回400 错误，并设置X-Easycall-Ret,里面有详细的错误码
+```
+
 ### gateway 安装部署说明
 ```
 example 目录下
